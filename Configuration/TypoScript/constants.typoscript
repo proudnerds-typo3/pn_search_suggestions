@@ -1,0 +1,37 @@
+plugin.tx_searchsuggestions {
+	view {
+		# cat=plugin.tx_searchsuggestions/file; type=string; label=Path to template root (FE)
+		templateRootPath = EXT:pn_search_suggestions/Resources/Private/Templates/
+		# cat=plugin.tx_searchsuggestions/file; type=string; label=Path to template partials (FE)
+		partialRootPath = EXT:pn_search_suggestions/Resources/Private/Partials/
+		# cat=plugin.tx_searchsuggestions/file; type=string; label=Path to template layouts (FE)
+		layoutRootPath = EXT:pn_search_suggestions/Resources/Private/Layouts/
+	}
+	persistence {
+		# cat=plugin.tx_searchsuggestions//a; type=int+; label=Default storage PID
+		storagePid =
+	}
+	settings {
+		# cat=plugin.tx_searchsuggestions//a; type=string; label=Prefix for the search box input source
+		searchBoxPrefix = tx_solr
+		# cat=plugin.tx_searchsuggestions//a; type=string; label=Name for the search box input source
+		searchBoxName = q
+		# cat=plugin.tx_searchsuggestions//a; type=string; label=Prefix of the paginator GET-parameter
+		paginatorParameterPrefix = tx_solr
+		# cat=plugin.tx_searchsuggestions//a; type=string; label=Name of the paginator GET-parameter
+		paginatorParameterName = page
+
+		media {
+			keywordMedia {
+				path = uploads/tx_searchsuggestions/
+				width = 75
+				height = 75m
+			}
+			resultMedia {
+				path = uploads/tx_searchsuggestions/
+				width = 50
+				height = 50m
+			}
+		}
+	}
+}

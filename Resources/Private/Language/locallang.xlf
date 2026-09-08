@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2012-11-22T13:18:28Z" product-name="search_suggestions">
+		<header/>
+		<body>
+			<trans-unit id="tx_searchsuggestions_domain_model_searchword" xml:space="preserve">
+				<source>Search criteria</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_searchword.keyword" xml:space="preserve">
+				<source>The keyword to look for</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_searchword.keyword_media" xml:space="preserve">
+				<source>Show picture when searchword is found</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_searchword.results" xml:space="preserve">
+				<source>Results options for the searchword found</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_result" xml:space="preserve">
+				<source>The link result for the searchword</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_result.link" xml:space="preserve">
+				<source>The reference to the result page</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_result.link_media" xml:space="preserve">
+				<source>Show picture when result is shown</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_searchword.header" xml:space="preserve">
+				<source>Influenced Results</source>
+			</trans-unit>
+			<trans-unit id="tx_searchsuggestions_domain_model_searchword.more" xml:space="preserve">
+				<source>More</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

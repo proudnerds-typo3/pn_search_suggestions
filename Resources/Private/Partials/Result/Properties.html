@@ -1,0 +1,14 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+	 xmlns:f="http://typo3.org/ns/fluid/ViewHelpers"
+	  xmlns:sc="http://typo3.org/ns/Netcoop/SolrCustom/ViewHelpers"
+	  data-namespace-typo3-fluid="true">
+
+<f:variable name="url"><f:uri.typolink parameter="{result.link}" /></f:variable>
+<f:if condition="{url}">
+	<li>
+		<sc:excludeDisplayedResults pageId="{result.link}"></sc:excludeDisplayedResults>
+		<a href="{url}"><h3>{result.title}</h3><f:if condition="{result.description}"><div class="description"><f:format.html>{result.description}</f:format.html></div></f:if></a>
+	</li>
+</f:if>
+
+</html>
