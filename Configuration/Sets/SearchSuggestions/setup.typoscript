@@ -1,0 +1,3 @@
+@import 'EXT:pn_search_suggestions/Configuration/TypoScript/setup.typoscript'
+
+plugin.tx_searchsuggestions.persistence.storagePid = {$searchSuggestionsStoragePid}

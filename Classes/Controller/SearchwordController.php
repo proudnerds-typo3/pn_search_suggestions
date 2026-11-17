@@ -65,10 +65,15 @@ class SearchwordController extends ActionController
      */
     public function searchResults(): ?object
     {
-        $arguments = $this->request->getParsedBody()[$this->settings['searchBoxPrefix']] ?? $this->request->getQueryParams()[$this->settings['searchBoxPrefix']] ?? '';
-        if (is_array($arguments)) {
-            $arguments = $arguments[$this->settings['searchBoxName']] ?? '';
+        // A top-level parameter wins over the prefixed one, as in EXT:solr's
+        // SearchController::mapGlobalQueryStringWhenEnabled()
+        $arguments = $this->request->getQueryParams()[$this->settings['searchBoxName']] ?? null;
+        if (!is_string($arguments)) {
+            $arguments = $this->request->getParsedBody()[$this->settings['searchBoxPrefix']] ?? $this->request->getQueryParams()[$this->settings['searchBoxPrefix']] ?? '';
+            if (is_array($arguments)) {
+                $arguments = $arguments[$this->settings['searchBoxName']] ?? '';
+            }
         }
-        return $this->searchwordRepository->findOneBySearchCriteria($arguments);
+        return $this->searchwordRepository->findOneBySearchCriteria(is_string($arguments) ? $arguments : '');
     }
 }

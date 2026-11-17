@@ -30,7 +30,7 @@ return [
     ],
     'types' => [
         '1' => [
-            'showitem' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, title, description, link, link_media,--div--;LLL:EXT:cms/locallang_ttc.xlf:tabs.access,starttime, endtime',
+            'showitem' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, title, description, link, link_media,--div--;core.form.tabs:access,starttime, endtime',
         ],
     ],
     'palettes' => [
@@ -146,7 +146,7 @@ return [
                 'rows' => 5,
                 'eval' => 'trim',
                 'enableRichtext' => true,
-                // 'softref' => 'typolink_tag',
+                'softref' => 'typolink_tag',
             ],
         ],
     ],

@@ -1,3 +1,15 @@
+2026-10-29 14.3.0 Emile Blume <emile.blume@proudnerds.com>
+
+	* Remove the call to the nonexistent sc:excludeDisplayedResults ViewHelper, which
+	  made the plugin throw a Fluid parse error as soon as a searchword matched
+	* Enable softref = typolink_tag on the description field (it was commented out)
+	* Replace the obsolete LLL:EXT:cms access tab label with core.form.tabs:access
+	* Add an editor manual as a pn_backend_manual dashboard widget
+	* Add the Site Set proudnerds/pn-search-suggestions with the setting
+	  searchSuggestionsStoragePid for the storage folder
+	* Read the search term from a top-level q before tx_solr[q], as EXT:solr does;
+	  searches from the header search box never matched a searchword
+
 2026-04-28 0.0.4 Emile Blume <emile.blume@proudnerds.com>
 
 	* GADW-29: Integrate linkvalidator — register link and description fields via

@@ -1,0 +1,13 @@
+categories:
+  SearchSuggestions:
+    label: "Search suggestions"
+
+settings:
+  # Not named after the constant plugin.tx_searchsuggestions.persistence.storagePid: a setting
+  # with a constant's name overrides that constant with its own default.
+  searchSuggestionsStoragePid:
+    label: "Storage folder"
+    description: "PID of the folder holding the searchword and result records."
+    category: SearchSuggestions
+    type: int
+    default: 0

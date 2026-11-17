@@ -28,7 +28,7 @@ return [
     ],
     'types' => [
         '1' => [
-            'showitem' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, keyword, keyword_media, results,--div--;LLL:EXT:cms/locallang_ttc.xlf:tabs.access,starttime, endtime',
+            'showitem' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, keyword, keyword_media, results,--div--;core.form.tabs:access,starttime, endtime',
         ],
     ],
     'palettes' => [

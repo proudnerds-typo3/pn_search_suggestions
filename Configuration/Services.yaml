@@ -17,3 +17,20 @@ services:
     tags:
       - name: event.listener
         identifier: 'proudnerds/pn-search-suggestions/backend-page-renderer'
+
+  pn_search_suggestions.manual:
+    class: 'ProudNerds\PnBackendManual\Widgets\ManualWidget'
+    arguments:
+      $options:
+        file: 'EXT:pn_search_suggestions/Resources/Private/Manual/SearchSuggestionsManual.md'
+        numbered: true
+        contentsDepth: 2
+    tags:
+      - name: dashboard.widget
+        identifier: 'pnSearchSuggestionsManual'
+        groupNames: 'documentation'
+        title: 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_be.xlf:manual.title'
+        description: 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_be.xlf:manual.description'
+        iconIdentifier: 'content-book'
+        height: 'medium'
+        width: 'medium'
