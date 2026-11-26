@@ -3,7 +3,16 @@
 Toont handmatig toegevoegde zoekresultaten bij bepaalde belangrijke zoektermen, bovenaan de resultatenlijst.
 Vergelijkbaar met gesponsorde zoekresultaten. De zoektermen en bijbehorende resultaten worden door de
 webredactie bijgehouden.
- 
+
+## Installatie
+
+```bash
+composer require proudnerds/pn-search-suggestions
+```
+
+Werk daarna het databaseschema bij (**Analyze Database Structure** in de Install Tool, of
+`typo3 database:updateschema`).
+
 
 ## Inrichting
 
@@ -23,3 +32,14 @@ hebben, bijvoorbeeld via een scheduler-taak.
 
 De redactiehandleiding staat in `Resources/Private/Manual/` en verschijnt als dashboardwidget
 `pnSearchSuggestionsManual`.
+
+## Ontwikkeling
+
+```bash
+composer install
+.Build/bin/phpunit -c phpunit.functional.xml  # functionele tests, SQLite
+```
+
+## Licentie
+
+GPL-2.0-or-later, zie [LICENSE](LICENSE).

@@ -1,8 +1,14 @@
 {
     "name": "proudnerds/pn-search-suggestions",
-    "description": "Show customized results on search form",
     "type": "typo3-cms-extension",
-    "version": "14.3.1",
+    "description": "Show customized results on search form",
+    "keywords": [
+        "TYPO3 CMS",
+        "search",
+        "Solr",
+        "search suggestions"
+    ],
+    "homepage": "https://github.com/proudnerds-typo3/pn_search_suggestions",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
@@ -11,22 +17,24 @@
         },
         {
             "name": "Proud Nerds",
-            "role": "Maintainer"
+            "role": "Maintainer",
+            "homepage": "https://www.proudnerds.com/"
         }
     ],
-    "extra": {
-        "typo3/cms": {
-            "extension-key": "pn_search_suggestions",
-            "skip-ter-packagist-import": true
-        }
+    "support": {
+        "issues": "https://github.com/proudnerds-typo3/pn_search_suggestions/issues",
+        "source": "https://github.com/proudnerds-typo3/pn_search_suggestions"
     },
     "require": {
+        "proudnerds/pn-backend-manual": "^1.2",
         "typo3/cms-backend": "^14.3",
         "typo3/cms-core": "^14.3",
         "typo3/cms-extbase": "^14.3",
         "typo3/cms-fluid": "^14.3",
-        "typo3/cms-frontend": "^14.3",
-        "proudnerds/pn-backend-manual": "^1.2"
+        "typo3/cms-frontend": "^14.3"
+    },
+    "require-dev": {
+        "typo3/testing-framework": "^9.7"
     },
     "suggest": {
         "typo3/cms-linkvalidator": "Marks search result records with broken links in the Records module"
@@ -34,6 +42,31 @@
     "autoload": {
         "psr-4": {
             "ProudNerds\\PnSearchSuggestions\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ProudNerds\\PnSearchSuggestions\\Tests\\": "Tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "bin-dir": ".Build/bin",
+        "sort-packages": true,
+        "vendor-dir": ".Build/vendor"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "pn_search_suggestions",
+            "skip-ter-packagist-import": true,
+            "version": "14.3.1",
+            "Package": {
+                "providesPackages": {}
+            },
+            "web-dir": ".Build/public"
         }
     }
 }
