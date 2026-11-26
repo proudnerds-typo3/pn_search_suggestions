@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Proudnerds\SearchSuggestions\Tests\Functional\Database;
+namespace ProudNerds\PnSearchSuggestions\Tests\Functional\Database;
 
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -12,7 +12,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  * Smoke test for the functional test harness itself.
  *
  * Booting a real TYPO3 instance, activating a package from packages/ and
- * applying its ext_tables.sql is the part that tends to break after a core
+ * creating its tables from TCA is the part that tends to break after a core
  * update. Keeping one cheap test that exercises exactly that gives every new
  * functional test in this distribution a known-good baseline to start from.
  */
@@ -30,6 +30,7 @@ final class SchemaTest extends FunctionalTestCase
         return [
             ['tx_searchsuggestions_domain_model_searchword'],
             ['tx_searchsuggestions_domain_model_result'],
+            ['tx_searchsuggestions_searchword_result_mm'],
         ];
     }
 
@@ -37,7 +38,7 @@ final class SchemaTest extends FunctionalTestCase
      * @param string $tableName
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('tableProvider')]
-    public function testTableFromExtTablesSqlIsCreated(string $tableName): void
+    public function testTableIsCreated(string $tableName): void
     {
         $schemaManager = GeneralUtility::makeInstance(ConnectionPool::class)
             ->getConnectionForTable($tableName)

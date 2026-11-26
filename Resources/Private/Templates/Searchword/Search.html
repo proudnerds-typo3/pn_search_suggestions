@@ -5,7 +5,7 @@
 <f:section name="main">
 	<f:if condition="{searchword}">
 
-		<ol class="tx-searchsuggestions-pi1-results">
+		<ol class="tx-searchsuggestions-pi1-results" aria-label="{f:translate(key: 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang.xlf:results.label')}">
 			<f:render partial="Searchword/Properties" arguments="{searchword:searchword}"/>
 		</ol>
 

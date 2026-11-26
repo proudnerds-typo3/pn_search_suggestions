@@ -20,18 +20,5 @@ plugin.tx_searchsuggestions {
 		paginatorParameterPrefix = tx_solr
 		# cat=plugin.tx_searchsuggestions//a; type=string; label=Name of the paginator GET-parameter
 		paginatorParameterName = page
-
-		media {
-			keywordMedia {
-				path = uploads/tx_searchsuggestions/
-				width = 75
-				height = 75m
-			}
-			resultMedia {
-				path = uploads/tx_searchsuggestions/
-				width = 50
-				height = 50m
-			}
-		}
 	}
 }

@@ -1,6 +1,8 @@
 <?php
 
-namespace Proudnerds\SearchSuggestions\Domain\Model;
+declare(strict_types=1);
+
+namespace ProudNerds\PnSearchSuggestions\Domain\Model;
 
 /***************************************************************
  *  Copyright notice
@@ -30,85 +32,37 @@ use TYPO3\CMS\Extbase\Attribute\Validate;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
-/**
- * Search criteria
- */
-#[\AllowDynamicProperties] class Searchword extends AbstractEntity
+class Searchword extends AbstractEntity
 {
-    /**
-     * The keyword to look for
-     *
-     * @var string
-     */
     #[Validate('NotEmpty')]
-    protected string $keyword;
+    protected string $keyword = '';
 
     /**
-     * Show picture when searchword is found
-     *
-     * @var string
-     */
-    protected string $keywordMedia;
-
-    /**
-     * Results options for the searchword found
-     *
      * @var ObjectStorage<Result>
      */
     protected ObjectStorage $results;
 
     public function __construct()
     {
-        //Do not remove the next line: It would break the functionality
-        $this->initStorageObjects();
+        $this->initializeObject();
     }
 
     /**
-     * Initializes all ObjectStorage properties
+     * Extbase thaws persisted objects without calling the constructor.
      */
-    protected function initStorageObjects(): void
+    public function initializeObject(): void
     {
         $this->results = new ObjectStorage();
     }
 
-    /**
-     * @param string $keyword
-     */
-    public function setKeyword($keyword): void
-    {
-        $this->keyword = $keyword;
-    }
-
-    /**
-     * @return string
-     */
     public function getKeyword(): string
     {
         return $this->keyword;
     }
 
-    /**
-     * @param string $keywordMedia
-     */
-    public function setKeywordMedia($keywordMedia): void
+    public function setKeyword(string $keyword): void
     {
-        $this->keywordMedia = $keywordMedia;
-    }
-
-    /**
-     * @return string
-     */
-    public function getKeywordMedia(): string
-    {
-        return $this->keywordMedia;
-    }
-
-    /**
-     * @param ObjectStorage<Result> $results
-     */
-    public function setResults(ObjectStorage $results): void
-    {
-        $this->results = $results;
+        $this->keyword = $keyword;
     }
 
     /**
@@ -120,19 +74,20 @@ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
     }
 
     /**
-     * @param Result $result the Result to be added
+     * @param ObjectStorage<Result> $results
      */
+    public function setResults(ObjectStorage $results): void
+    {
+        $this->results = $results;
+    }
+
     public function addResult(Result $result): void
     {
         $this->results->attach($result);
     }
 
-    /**
-     * @param Result $resultToRemove the Result to be removed
-     */
-    public function removeResult(Result $resultToRemove): void
+    public function removeResult(Result $result): void
     {
-        $this->results->detach($resultToRemove);
+        $this->results->detach($result);
     }
-
 }

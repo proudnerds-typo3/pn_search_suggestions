@@ -1,6 +1,8 @@
 <?php
 
-namespace Proudnerds\SearchSuggestions\Domain\Repository;
+declare(strict_types=1);
+
+namespace ProudNerds\PnSearchSuggestions\Domain\Repository;
 
 /***************************************************************
  *  Copyright notice
@@ -26,11 +28,12 @@ namespace Proudnerds\SearchSuggestions\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
+use ProudNerds\PnSearchSuggestions\Domain\Model\Searchword;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
- * Repository for Searchword
+ * @extends Repository<Searchword>
  */
 class SearchwordRepository extends Repository
 {
@@ -38,35 +41,20 @@ class SearchwordRepository extends Repository
         'tstamp' => QueryInterface::ORDER_DESCENDING,
     ];
 
-    /**
-     * Find searchword for search criteria
-     *
-     * @param string $arguments
-     * @return ?object
-     */
-    public function findOneBySearchCriteria(string $arguments): ?object
+    public function findOneByKeyword(string $keyword): ?Searchword
     {
-        $searchWords = $this->sanitizeKeyword($arguments);
-        $result = null;
-        if ($searchWords) {
-            $query = $this->createQuery();
-            $query->matching($query->like('keyword', $searchWords));
-            $queryResult = $query->execute();
-            if ($queryResult->count() > 0) {
-                $result = $queryResult->getFirst();
-            }
+        $keyword = trim($keyword);
+        if ($keyword === '') {
+            return null;
         }
-        return $result;
-    }
 
-    /**
-     * Prepare keyword for db use
-     * @param string $value
-     */
-    private function sanitizeKeyword(string $value): string
-    {
-        $sword = urldecode($value);
-        $sword = str_replace(['\'', ',', '?'], ['"', ' ', ''], $sword);
-        return $sword;
+        $query = $this->createQuery();
+        $result = $query
+            ->matching($query->equals('keyword', $keyword))
+            ->setLimit(1)
+            ->execute()
+            ->getFirst();
+
+        return $result instanceof Searchword ? $result : null;
     }
 }

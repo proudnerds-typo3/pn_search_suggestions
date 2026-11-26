@@ -1,6 +1,6 @@
 {
     "name": "proudnerds/pn-search-suggestions",
-    "description": "Show customized results on search form.",
+    "description": "Show customized results on search form",
     "type": "typo3-cms-extension",
     "version": "14.3.0",
     "license": "GPL-2.0-or-later",
@@ -10,26 +10,30 @@
             "role": "Original author"
         },
         {
-            "name": "Proudnerds",
+            "name": "Proud Nerds",
             "role": "Maintainer"
         }
     ],
     "extra": {
         "typo3/cms": {
-            "extension-key": "pn_search_suggestions"
+            "extension-key": "pn_search_suggestions",
+            "skip-ter-packagist-import": true
         }
     },
     "require": {
+        "typo3/cms-backend": "^14.3",
         "typo3/cms-core": "^14.3",
+        "typo3/cms-extbase": "^14.3",
+        "typo3/cms-fluid": "^14.3",
+        "typo3/cms-frontend": "^14.3",
         "proudnerds/pn-backend-manual": "^1.2"
     },
-    "replace": {
-        "pn_search_suggestions": "self.version",
-        "typo3-ter/pn_search_suggestions": "self.version"
+    "suggest": {
+        "typo3/cms-linkvalidator": "Marks search result records with broken links in the Records module"
     },
     "autoload": {
         "psr-4": {
-            "Proudnerds\\SearchSuggestions\\": "Classes/"
+            "ProudNerds\\PnSearchSuggestions\\": "Classes/"
         }
     }
 }

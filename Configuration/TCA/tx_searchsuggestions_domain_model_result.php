@@ -2,11 +2,12 @@
 
 defined('TYPO3') or die();
 
+$ll = 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_db.xlf:';
 $ll_gen = 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf';
 
 return [
     'ctrl' => [
-        'title' => 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_db.xlf:tx_searchsuggestions_domain_model_result',
+        'title' => $ll . 'tx_searchsuggestions_domain_model_result',
         'label' => 'title',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
@@ -30,15 +31,12 @@ return [
     ],
     'types' => [
         '1' => [
-            'showitem' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, title, description, link, link_media,--div--;core.form.tabs:access,starttime, endtime',
+            'showitem' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, title, description, link,--div--;core.form.tabs:access,starttime, endtime',
         ],
-    ],
-    'palettes' => [
-        '1' => ['showitem' => ''],
     ],
     'columns' => [
         'sys_language_uid' => [
-            'exclude' => 1,
+            'exclude' => true,
             'label' => $ll_gen . ':LGL.language',
             'config' => [
                 'type' => 'language',
@@ -55,21 +53,12 @@ return [
                     ['label' => '', 'value' => 0],
                 ],
                 'foreign_table' => 'tx_searchsuggestions_domain_model_result',
-                'foreign_table_where' => 'AND tx_searchsuggestions_domain_model_result.pid=###CURRENT_PID### AND tx_searchsuggestions_domain_model_result.sys_language_uid IN (-1,0)',
+                'foreign_table_where' => 'AND {#tx_searchsuggestions_domain_model_result}.{#pid}=###CURRENT_PID### AND {#tx_searchsuggestions_domain_model_result}.{#sys_language_uid} IN (-1,0)',
             ],
         ],
         'l10n_diffsource' => [
             'config' => [
                 'type' => 'passthrough',
-            ],
-        ],
-        't3ver_label' => [
-            'label' => $ll_gen . ':LGL.versionLabel',
-            'config' => [
-                'type' => 'input',
-                'size' => '30',
-                'max' => '255',
-                'searchable' => false,
             ],
         ],
         'hidden' => [
@@ -103,8 +92,7 @@ return [
             ],
         ],
         'link' => [
-            'exclude' => 0,
-            'label' => 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_db.xlf:tx_searchsuggestions_domain_model_result.link',
+            'label' => $ll . 'tx_searchsuggestions_domain_model_result.link',
             'config' => [
                 'type' => 'link',
                 'size' => 50,
@@ -112,34 +100,18 @@ return [
                 'appearance' => ['browserTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_link_formlabel'],
             ],
         ],
-        //        'link_media' => [
-        //            'exclude' => 0,
-        //            'label' => 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_db.xlf:tx_searchsuggestions_domain_model_result.link_media',
-        //            'config' => \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::getFileFieldTCAConfig(
-        //                'link_media',
-        //                [
-        //                    'maxitems' => 1,
-        //                    'appearance' => [
-        //                        'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:images.addFileReference'
-        //                    ],
-        //                ],
-        //                $GLOBALS['TYPO3_CONF_VARS']['GFX']['imagefile_ext']
-        //            ),
-        //        ],
         'title' => [
-            'exclude' => 0,
-            'label' => 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_db.xlf:tx_searchsuggestions_domain_model_result.title',
+            'label' => $ll . 'tx_searchsuggestions_domain_model_result.title',
             'config' => [
                 'type' => 'input',
-                'size' => '30',
-                'max' => '255',
+                'size' => 30,
+                'max' => 255,
                 'eval' => 'trim',
                 'required' => true,
             ],
         ],
         'description' => [
-            'exclude' => 0,
-            'label' => 'LLL:EXT:pn_search_suggestions/Resources/Private/Language/locallang_db.xlf:tx_searchsuggestions_domain_model_result.description',
+            'label' => $ll . 'tx_searchsuggestions_domain_model_result.description',
             'config' => [
                 'type' => 'text',
                 'cols' => 40,

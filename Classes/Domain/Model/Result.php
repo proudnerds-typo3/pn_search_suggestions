@@ -1,6 +1,8 @@
 <?php
 
-namespace Proudnerds\SearchSuggestions\Domain\Model;
+declare(strict_types=1);
+
+namespace ProudNerds\PnSearchSuggestions\Domain\Model;
 
 /***************************************************************
  *  Copyright notice
@@ -29,102 +31,43 @@ namespace Proudnerds\SearchSuggestions\Domain\Model;
 use TYPO3\CMS\Extbase\Attribute\Validate;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
-/**
- * The link result for the searchword
- */
 class Result extends AbstractEntity
 {
-    /**
-     * The title of the link
-     *
-     * @var string
-     */
     #[Validate('NotEmpty')]
-    protected string $title;
+    protected string $title = '';
 
-    /**
-     * The description of the link
-     *
-     * @var string
-     */
-    protected string $description;
-    /**
-     * The reference to the result page
-     *
-     * @var string
-     */
+    protected string $description = '';
+
     #[Validate('NotEmpty')]
-    protected string $link;
+    protected string $link = '';
 
-    /**
-     * Show picture when result is shown
-     *
-     * @var string
-     */
-    protected string $linkMedia;
-
-    /**
-     * @param string $title
-     */
-    public function setTitle($title): void
-    {
-        $this->title = $title;
-    }
-
-    /**
-     * @return string
-     */
     public function getTitle(): string
     {
         return $this->title;
     }
 
-    /**
-     * @param string $description
-     */
-    public function setDescription($description): void
+    public function setTitle(string $title): void
     {
-        $this->description = $description;
+        $this->title = $title;
     }
 
-    /**
-     * @return string
-     */
     public function getDescription(): string
     {
         return $this->description;
     }
 
-    /**
-     * @param string $link
-     */
-    public function setLink($link): void
+    public function setDescription(string $description): void
     {
-        $this->link = $link;
+        $this->description = $description;
     }
 
-    /**
-     * @return string
-     */
     public function getLink(): string
     {
         return $this->link;
     }
 
-    /**
-     * @param string $linkMedia
-     */
-    public function setLinkMedia($linkMedia): void
+    public function setLink(string $link): void
     {
-        $this->linkMedia = $linkMedia;
+        $this->link = $link;
     }
-
-    /**
-     * @return string
-     */
-    public function getLinkMedia(): string
-    {
-        return $this->linkMedia;
-    }
-
 }

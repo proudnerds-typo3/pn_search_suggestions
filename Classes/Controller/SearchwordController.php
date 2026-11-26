@@ -1,6 +1,8 @@
 <?php
 
-namespace Proudnerds\SearchSuggestions\Controller;
+declare(strict_types=1);
+
+namespace ProudNerds\PnSearchSuggestions\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -26,54 +28,61 @@ namespace Proudnerds\SearchSuggestions\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
-use Proudnerds\SearchSuggestions\Domain\Repository\SearchwordRepository;
+use ProudNerds\PnSearchSuggestions\Domain\Model\Searchword;
+use ProudNerds\PnSearchSuggestions\Domain\Repository\SearchwordRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
-/**
- * Controller for the Searchword object
- */
 class SearchwordController extends ActionController
 {
-    /**
-     * @var SearchwordRepository
-     */
-    protected $searchwordRepository;
+    public function __construct(
+        private readonly SearchwordRepository $searchwordRepository,
+    ) {}
 
-    public function __construct(SearchwordRepository $searchwordRepository)
-    {
-        $this->searchwordRepository = $searchwordRepository;
-    }
-
-    /**
-     * Displays the Results of a Searchword
-     */
     public function searchAction(): ResponseInterface
     {
-        $arguments = $this->request->getParsedBody()[$this->settings['paginatorParameterPrefix']] ?? $this->request->getQueryParams()[$this->settings['paginatorParameterPrefix']] ?? null;
-        if (is_array($arguments)) {
-            if (isset($arguments[$this->settings['paginatorParameterName']]) && $arguments[$this->settings['paginatorParameterName']] > 1) {
-                return $this->htmlResponse(null);
-            }
+        if ($this->isBeyondFirstPage()) {
+            return $this->htmlResponse('');
         }
-        $this->view->assign('searchword', $this->searchResults());
+        $this->view->assign('searchword', $this->findSearchword());
         return $this->htmlResponse();
     }
 
-    /**
-     * @return ?object
-     */
-    public function searchResults(): ?object
+    private function isBeyondFirstPage(): bool
     {
+        $pagination = $this->getRequestArgument((string)($this->settings['paginatorParameterPrefix'] ?? ''));
+        $pageName = (string)($this->settings['paginatorParameterName'] ?? '');
+
+        return is_array($pagination) && $pageName !== '' && (int)($pagination[$pageName] ?? 0) > 1;
+    }
+
+    private function findSearchword(): ?Searchword
+    {
+        $name = (string)($this->settings['searchBoxName'] ?? '');
+        if ($name === '') {
+            return null;
+        }
+
         // A top-level parameter wins over the prefixed one, as in EXT:solr's
         // SearchController::mapGlobalQueryStringWhenEnabled()
-        $arguments = $this->request->getQueryParams()[$this->settings['searchBoxName']] ?? null;
-        if (!is_string($arguments)) {
-            $arguments = $this->request->getParsedBody()[$this->settings['searchBoxPrefix']] ?? $this->request->getQueryParams()[$this->settings['searchBoxPrefix']] ?? '';
-            if (is_array($arguments)) {
-                $arguments = $arguments[$this->settings['searchBoxName']] ?? '';
-            }
+        $term = $this->request->getQueryParams()[$name] ?? null;
+        if (!is_string($term)) {
+            $prefixed = $this->getRequestArgument((string)($this->settings['searchBoxPrefix'] ?? ''));
+            $term = is_array($prefixed) ? ($prefixed[$name] ?? null) : null;
         }
-        return $this->searchwordRepository->findOneBySearchCriteria(is_string($arguments) ? $arguments : '');
+
+        return is_string($term) ? $this->searchwordRepository->findOneByKeyword($term) : null;
+    }
+
+    private function getRequestArgument(string $name): mixed
+    {
+        if ($name === '') {
+            return null;
+        }
+        $body = $this->request->getParsedBody();
+
+        return (is_array($body) ? ($body[$name] ?? null) : null)
+            ?? $this->request->getQueryParams()[$name]
+            ?? null;
     }
 }

@@ -2,8 +2,11 @@
 
 <f:variable name="url"><f:uri.typolink parameter="{result.link}" /></f:variable>
 <f:if condition="{url}">
-	<li>
-		<a href="{url}"><h3>{result.title}</h3><f:if condition="{result.description}"><div class="description"><f:format.html>{result.description}</f:format.html></div></f:if></a>
+	<li class="tx-searchsuggestions-pi1-result">
+		<a href="{url}">{result.title}</a>
+		<f:if condition="{result.description}">
+			<div class="description"><f:format.html>{result.description}</f:format.html></div>
+		</f:if>
 	</li>
 </f:if>
 

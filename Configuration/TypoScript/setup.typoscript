@@ -12,17 +12,5 @@ plugin.tx_searchsuggestions {
 		searchBoxName = {$plugin.tx_searchsuggestions.settings.searchBoxName}
 		paginatorParameterPrefix = {$plugin.tx_searchsuggestions.settings.paginatorParameterPrefix}
 		paginatorParameterName = {$plugin.tx_searchsuggestions.settings.paginatorParameterName}
-		media {
-			keywordMedia {
-				path = {$plugin.tx_searchsuggestions.settings.media.keywordMedia.path}
-				width = {$plugin.tx_searchsuggestions.settings.media.keywordMedia.width}
-				height = {$plugin.tx_searchsuggestions.settings.media.keywordMedia.height}
-			}
-			resultMedia {
-				path = {$plugin.tx_searchsuggestions.settings.media.resultMedia.path}
-				width = {$plugin.tx_searchsuggestions.settings.media.resultMedia.width}
-				height = {$plugin.tx_searchsuggestions.settings.media.resultMedia.height}
-			}
-		}
 	}
 }

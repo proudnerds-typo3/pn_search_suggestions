@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Proudnerds\SearchSuggestions\Updates;
+namespace ProudNerds\PnSearchSuggestions\Updates;
 
 use TYPO3\CMS\Core\Attribute\UpgradeWizard;
 use TYPO3\CMS\Core\Upgrades\AbstractListTypeToCTypeUpdate;
 
 #[UpgradeWizard('proudnerdsSearchSuggestionsCTypeMigration')]
-final class ProudnerdsSearchSuggestionsCTypeMigration extends AbstractListTypeToCTypeUpdate
+final class ProudNerdsSearchSuggestionsCTypeMigration extends AbstractListTypeToCTypeUpdate
 {
     public function getTitle(): string
     {
-        return 'Migrate "Proudnerds SearchSuggestions" plugins to content elements.';
+        return 'Migrate "Proud Nerds search suggestions" plugins to content elements.';
     }
 
     public function getDescription(): string
     {
-        return 'The "Proudnerds SearchSuggestions" plugins are now registered as content element. Update migrates existing records and backend user permissions.';
+        return 'The "Proud Nerds search suggestions" plugins are now registered as content element. Update migrates existing records and backend user permissions.';
     }
 
     /**

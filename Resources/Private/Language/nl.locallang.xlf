@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="nl" datatype="plaintext" original="messages" date="2026-11-26T00:00:00Z" product-name="pn_search_suggestions">
+		<header/>
+		<body>
+		<trans-unit id="results.label">
+			<source>Suggested pages</source>
+			<target>Aanbevolen pagina's</target>
+		</trans-unit>
+		</body>
+	</file>
+</xliff>
