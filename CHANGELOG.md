@@ -1,3 +1,22 @@
+2026-11-26 14.3.1 Emile Blume <emile.blume@proudnerds.com>
+
+	* Match the search term exactly instead of with an unescaped LIKE: "%", "_" and a
+	  double-decoded "%25" made every search show the newest searchword
+	* Render nothing beyond page 1 of the search results (an empty wrapper was rendered)
+	* Stop nesting the description, which may contain links, inside the title link, and
+	  drop the fixed h3; the result list gets an accessible name (NL/EN)
+	* Fix the broken-link marker in the Records module: GenericButton dropped its empty
+	  data attribute, so the row highlight and notification never appeared
+	* Query linkvalidator once per request instead of once per record, and skip it when
+	  linkvalidator is not installed; translate the backend labels
+	* Remove ext_tables.sql; TYPO3 14 builds the schema from TCA. The database compare
+	  then offers the obsolete t3ver_* and *_media columns for removal (they are empty)
+	* Replace the removed TCA wizards with the add/edit field controls and limit the
+	  results selector to records in the same folder
+	* Rename the namespace to ProudNerds\PnSearchSuggestions; table names, CType and
+	  TypoScript keys are unchanged
+	* Require the core packages in use, suggest typo3/cms-linkvalidator
+
 2026-10-29 14.3.0 Emile Blume <emile.blume@proudnerds.com>
 
 	* Remove the call to the nonexistent sc:excludeDisplayedResults ViewHelper, which

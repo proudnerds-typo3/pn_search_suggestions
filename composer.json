@@ -2,7 +2,7 @@
     "name": "proudnerds/pn-search-suggestions",
     "description": "Show customized results on search form",
     "type": "typo3-cms-extension",
-    "version": "14.3.0",
+    "version": "14.3.1",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
