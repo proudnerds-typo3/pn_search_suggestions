@@ -62,7 +62,7 @@
         "typo3/cms": {
             "extension-key": "pn_search_suggestions",
             "skip-ter-packagist-import": true,
-            "version": "14.3.1",
+            "version": "14.3.2",
             "Package": {
                 "providesPackages": {}
             },

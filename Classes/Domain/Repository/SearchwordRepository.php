@@ -41,9 +41,14 @@ class SearchwordRepository extends Repository
         'tstamp' => QueryInterface::ORDER_DESCENDING,
     ];
 
+    /**
+     * Finds the searchword whose keyword equals the visitor's search term, after
+     * normalizeSearchTerm(). Returns null when the term is empty or nothing matches;
+     * with duplicate keywords the most recently changed one wins.
+     */
     public function findOneByKeyword(string $keyword): ?Searchword
     {
-        $keyword = trim($keyword);
+        $keyword = $this->normalizeSearchTerm($keyword);
         if ($keyword === '') {
             return null;
         }
@@ -56,5 +61,15 @@ class SearchwordRepository extends Repository
             ->getFirst();
 
         return $result instanceof Searchword ? $result : null;
+    }
+
+    /**
+     * Drops question marks and collapses whitespace, so "parkeren?" and
+     * " parkeren  centrum " match the keywords "parkeren" and "parkeren centrum",
+     * as the editor manual promises.
+     */
+    private function normalizeSearchTerm(string $term): string
+    {
+        return trim((string)preg_replace('/\s+/u', ' ', str_replace('?', '', $term)));
     }
 }

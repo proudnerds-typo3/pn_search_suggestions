@@ -1,3 +1,8 @@
+2026-12-10 14.3.2 Emile Blume <emile.blume@proudnerds.com>
+
+	* Ignore question marks and repeated whitespace in the search term again, as the
+	  editor manual describes: since 14.3.1 "parkeren?" no longer matched "parkeren"
+
 2026-11-26 14.3.1 Emile Blume <emile.blume@proudnerds.com>
 
 	* Match the search term exactly instead of with an unescaped LIKE: "%", "_" and a
